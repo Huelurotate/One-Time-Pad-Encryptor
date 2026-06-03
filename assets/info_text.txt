@@ -1,0 +1,14 @@
+                                                             INFO
+
+        The one-time pad (OTP) is an encryption technique that cannot be 
+ cracked in cryptography. It requires the use of a single-use pre-shared 
+ key that is larger than or equal to the size of the message being sent. 
+ In this technique, a plaintext is paired with a random secret key (also
+ referred to as a one-time pad).
+
+                                           SECRECY CONDITIONS:
+
+1. The key must be at least as long as the plaintext.
+2. The key must be truly random.
+3. The key must never be reused in whole or in part.
+4. The key must be kept completely secret by the communicating parties.
