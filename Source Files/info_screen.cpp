@@ -2,7 +2,7 @@
 
 InfoScreen::InfoScreen()
 {
-    if(!text_font.openFromFile("../font/roboto-bold.ttf"))
+    if(!text_font.openFromFile("../fonts/roboto-bold.ttf"))
         throw std::runtime_error("Failed to load the font.");
     
     info_text = load_text_from_file(TEXT_FILEPATH);

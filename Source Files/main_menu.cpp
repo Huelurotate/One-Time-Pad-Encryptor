@@ -2,7 +2,7 @@
 
 MainMenu::MainMenu(sf::RenderWindow& main_window)
 {
-    if(!text_font.openFromFile("../font/roboto-bold.ttf"))
+    if(!text_font.openFromFile("../fonts/roboto-bold.ttf"))
         throw std::runtime_error("Failed to load the font.");
     
     encrypt_button = std::make_unique<Button>

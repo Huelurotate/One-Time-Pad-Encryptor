@@ -5,6 +5,9 @@ App::App() :
     main_menu(window) 
 {
     window.setFramerateLimit(60);
+    
+    if(icon.loadFromFile("../assets/icon.png"))
+        window.setIcon(icon);
 }
 
 void App::process_events()
@@ -13,6 +16,26 @@ void App::process_events()
     {
         if(event->is<sf::Event::Closed>())
             window.close();
+            
+        if(const auto* textEntered = 
+           event->getIf<sf::Event::TextEntered>())
+        {
+           switch(current_app_state)
+           {
+               case AppState::EncryptMenu:
+                   encrypt_menu.handle_text_entered(textEntered->unicode);
+                   break;
+       
+            //    case AppState::DecryptMenu:
+            //        decrypt_menu.handle_text_entered(
+            //            textEntered->unicode
+            //        );
+            //        break;
+       
+               default:
+                   break;
+           }
+        }
     }
 }
 
@@ -26,6 +49,7 @@ void App::render()
             main_menu.render(window);
             break;
         case AppState::EncryptMenu:
+            encrypt_menu.render(window);
             break;
         case AppState::DecryptMenu:
             break;
@@ -37,7 +61,7 @@ void App::render()
     window.display();
 }
 
-void App::update()
+void App::update(float frame_time)
 {
     switch(current_app_state)
     {
@@ -67,7 +91,11 @@ void App::update()
         }
             break;
         case AppState::EncryptMenu:
+        {
+            if(encrypt_menu.update(window, frame_time))
+                current_app_state = AppState::MainMenu;
             break;
+        }
         case AppState::DecryptMenu:
             break;
         case AppState::InfoScreen:
@@ -83,8 +111,10 @@ void App::run()
 {
     while(window.isOpen())
     {
+        float frame_time = clock.restart().asSeconds();
+        
         process_events();
-        update();
+        update(frame_time);
         render();
     }
 }

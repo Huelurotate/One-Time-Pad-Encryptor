@@ -23,6 +23,7 @@ class App
         const std::string WINDOW_TITLE = "One-Time Pad Encryptor";
         
         sf::RenderWindow window;
+        sf::Image icon;
         
         MainMenu main_menu;
         EncryptMenu encrypt_menu;
@@ -31,9 +32,11 @@ class App
         
         AppState current_app_state = AppState::MainMenu;
         
+        sf::Clock clock;
+        
         void process_events();
         void render();
-        void update();
+        void update(float frame_time);
     public:
         App();
         void run();

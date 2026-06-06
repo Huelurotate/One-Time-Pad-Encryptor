@@ -19,6 +19,7 @@
                 "decrypt_menu.cpp",
                 "info_screen.cpp",
                 "button.cpp",
+                "text_box.cpp",
                 
                 "-LC:\\SFML-3.1.0\\lib",
                 
@@ -34,6 +35,7 @@
                 "-lfreetype",
                 "-lwinmm",
                 "-lgdi32",
+                "-lcomdlg32",
                 "-lharfbuzz",
                 
                 "-o",
