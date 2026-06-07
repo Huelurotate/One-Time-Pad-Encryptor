@@ -13,13 +13,14 @@
 class EncryptMenu
 {
     private:
+        sf::Font text_font;
+        sf::Font filepath_font;
+        static constexpr unsigned short TEXT_SIZE = 55;
+    
         std::unique_ptr<Button> back_button;
         const sf::Vector2f BACK_BUTTON_POS = {20.f, 20.f};
         const sf::Vector2f BACK_BUTTON_SIZE = {75.f, 75.f};
         static constexpr unsigned short BUTTON_TEXT_SIZE = 55;
-        
-        sf::Font text_font;
-        static constexpr unsigned short TEXT_SIZE = 55;
         
         std::unique_ptr<sf::Text> title_widget;
         std::unique_ptr<sf::Text> enc_message_widget;
@@ -28,7 +29,6 @@ class EncryptMenu
         const sf::Vector2f ENC_MESSAGE_POS = {60.f, 180.f};
         const sf::Vector2f KEY_MESSAGE_POS = {60.f, 430.f};
         
-        sf::Font filepath_font;
         std::unique_ptr<TextBox> encrypt_text_box;
         std::unique_ptr<TextBox> key_text_box;
         const sf::Vector2f TEXT_BOX_SIZE = {820.f, 75.f};
@@ -44,13 +44,13 @@ class EncryptMenu
         const sf::Vector2f KEY_BROWSE_BUTTON_POS = {900.f, 455.f};
         const sf::Vector2f KEY_BROWSE_BUTTON_SIZE = {250.f, 75.f};
         
-        std::unique_ptr<Button> generate_button;
-        const sf::Vector2f GEN_BUTTON_POS = {900.f, 545.f};
-        const sf::Vector2f GEN_BUTTON_SIZE = {250.f, 75.f};
-        
         const char* ALL_FILES = "All Files\0*.*\0Text Files\0*.txt\0\0";
         const char* KEY_FILES = "Key Files (*.key)\0*.key\0"
                                 "Text Files (*.txt)\0*.txt\0\0";
+        
+        std::unique_ptr<Button> generate_button;
+        const sf::Vector2f GEN_BUTTON_POS = {900.f, 545.f};
+        const sf::Vector2f GEN_BUTTON_SIZE = {250.f, 75.f};
                                                                     
         std::unique_ptr<Button> encrypt_button;
         const sf::Vector2f ENC_BUTTON_POS = {450.f, 650.f};
@@ -76,7 +76,6 @@ class EncryptMenu
         
         void generate_key_file();
         
-        void set_status_message(const std::string& message);
         void set_success(const std::string& message);
         void set_error(const std::string& message);
     public:

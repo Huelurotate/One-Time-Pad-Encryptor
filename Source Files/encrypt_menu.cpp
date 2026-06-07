@@ -339,8 +339,8 @@ std::vector<std::uint8_t> generate_key(std::size_t size)
 
     std::random_device random_byte;
 
-    for(std::size_t i = 0; i < size; ++i)
-        key[i] = static_cast<std::uint8_t>(random_byte());
+    for(auto& byte : key)
+        byte = static_cast<std::uint8_t>(random_byte());
 
     return key;
 }
@@ -353,11 +353,6 @@ std::string make_key_filename(const std::string& input_path)
 std::string make_encrypted_filename(const std::string& input_path)
 {
     return input_path + ".enc";
-}
-
-void EncryptMenu::set_status_message(const std::string& message)
-{
-    status_text->setString(message);
 }
 
 void EncryptMenu::set_success(const std::string& message)

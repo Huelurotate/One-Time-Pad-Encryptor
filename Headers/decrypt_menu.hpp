@@ -13,13 +13,14 @@
 class DecryptMenu
 {
 private:
+    sf::Font text_font;
+    sf::Font filepath_font;
+    static constexpr unsigned short TEXT_SIZE = 55;
+    
     std::unique_ptr<Button> back_button;
     const sf::Vector2f BACK_BUTTON_POS = {20.f, 20.f};
     const sf::Vector2f BACK_BUTTON_SIZE = {75.f, 75.f};
     static constexpr unsigned short BUTTON_TEXT_SIZE = 55;
-    
-    sf::Font text_font;
-    static constexpr unsigned short TEXT_SIZE = 55;
 
     std::unique_ptr<sf::Text> title_widget;
     std::unique_ptr<sf::Text> dec_message_widget;
@@ -28,7 +29,6 @@ private:
     const sf::Vector2f DEC_MESSAGE_POS = {60.f, 180.f};
     const sf::Vector2f KEY_MESSAGE_POS = {60.f, 430.f};
 
-    sf::Font filepath_font;
     std::unique_ptr<TextBox> file_text_box;
     std::unique_ptr<TextBox> key_text_box;
     const sf::Vector2f TEXT_BOX_SIZE = {820.f, 75.f};
@@ -56,14 +56,7 @@ private:
     static constexpr unsigned int STATUS_TEXT_SIZE = 35;
     const sf::Vector2f STATUS_TEXT_POS = {50.f, 800.f};
 
-    void set_status_message(const std::string& message);
-    void set_error(const std::string& message);
-    void set_success(const std::string& message);
-
     void set_text_positions();
-    
-    bool validate_encrypted_file() const;
-    bool validate_key_file() const;
 
     void decrypt();
 
@@ -78,8 +71,13 @@ private:
     void write_binary_file
         (const std::string& path, const std::vector<std::uint8_t>& data);
 
+    bool validate_encrypted_file() const;
+    bool validate_key_file() const;
+        
     std::string make_decrypted_filename(const std::string& encrypted_path);
 
+    void set_error(const std::string& message);
+    void set_success(const std::string& message);
 public:
     DecryptMenu();
 

@@ -292,11 +292,6 @@ bool DecryptMenu::validate_key_file() const
     return key_size >= input_size;
 }
 
-void DecryptMenu::set_status_message(const std::string& message)
-{
-    status_text->setString(message);
-}
-
 void DecryptMenu::set_success(const std::string& message)
 {
     status_text->setFillColor(sf::Color::Green);
