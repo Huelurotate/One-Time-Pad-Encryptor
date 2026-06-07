@@ -26,11 +26,9 @@ void App::process_events()
                    encrypt_menu.handle_text_entered(textEntered->unicode);
                    break;
        
-            //    case AppState::DecryptMenu:
-            //        decrypt_menu.handle_text_entered(
-            //            textEntered->unicode
-            //        );
-            //        break;
+               case AppState::DecryptMenu:
+                   decrypt_menu.handle_text_entered(textEntered->unicode);
+                   break;
        
                default:
                    break;
@@ -52,6 +50,7 @@ void App::render()
             encrypt_menu.render(window);
             break;
         case AppState::DecryptMenu:
+            decrypt_menu.render(window);
             break;
         case AppState::InfoScreen:
             info_screen.render(window);
@@ -86,24 +85,20 @@ void App::update(float frame_time)
                 default:
                     break;
             }
-            
             break;
         }
-            break;
         case AppState::EncryptMenu:
-        {
             if(encrypt_menu.update(window, frame_time))
                 current_app_state = AppState::MainMenu;
             break;
-        }
         case AppState::DecryptMenu:
-            break;
-        case AppState::InfoScreen:
-        {
-            if(info_screen.update(window)) // Проверяем нажата ли кнопка "назад"
+            if(decrypt_menu.update(window, frame_time)) 
                 current_app_state = AppState::MainMenu;
             break;
-        }
+        case AppState::InfoScreen:
+            if(info_screen.update(window)) 
+                current_app_state = AppState::MainMenu;
+            break;
     }
 }
 

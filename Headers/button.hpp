@@ -12,6 +12,8 @@ class Button
         
         bool pressed = false;
         bool pressed_on_release = false;
+        
+        void center_text();
     public:
         Button(sf::Vector2f size, 
                sf::Vector2f position,
@@ -21,7 +23,6 @@ class Button
         
         void render(sf::RenderWindow& main_window);
         void update(sf::RenderWindow& main_window);
-        void center_text();
         
         bool is_pressed() const;
 };

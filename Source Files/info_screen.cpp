@@ -1,3 +1,6 @@
+#include <fstream>
+#include <sstream>
+
 #include "info_screen.hpp"
 
 InfoScreen::InfoScreen()

@@ -1,8 +1,5 @@
 #pragma once
 
-#include <string>
-#include <fstream>
-#include <sstream>
 #include <SFML/Graphics.hpp>
 
 #include "button.hpp"
@@ -22,13 +19,13 @@ class InfoScreen
         const std::string TEXT_FILEPATH = "../assets/info_text.txt";
         std::string info_text;
         std::unique_ptr<sf::Text> info_text_widget;
+        std::string load_text_from_file(const std::string& filepath);
         
         std::unique_ptr<Button> back_button;
+        
+        void set_info_text_pos();
     public:
         InfoScreen();
         void render(sf::RenderWindow& main_window);
         bool update(sf::RenderWindow& main_window);
-        
-        void set_info_text_pos();
-        std::string load_text_from_file(const std::string& filepath);
 };

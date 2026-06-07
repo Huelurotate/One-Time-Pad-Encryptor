@@ -20,6 +20,7 @@
                 "info_screen.cpp",
                 "button.cpp",
                 "text_box.cpp",
+                "file_dialog.cpp",
                 
                 "-LC:\\SFML-3.1.0\\lib",
                 
@@ -37,6 +38,8 @@
                 "-lgdi32",
                 "-lcomdlg32",
                 "-lharfbuzz",
+                
+                "-mwindows",
                 
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe"

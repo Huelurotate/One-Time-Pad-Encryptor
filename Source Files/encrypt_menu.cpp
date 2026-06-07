@@ -1,3 +1,6 @@
+#include <fstream>
+#include <random>
+
 #include "encrypt_menu.hpp"
 
 EncryptMenu::EncryptMenu() 
@@ -59,6 +62,15 @@ EncryptMenu::EncryptMenu()
         "Generate"
     );
     
+    encrypt_button = std::make_unique<Button>
+    (
+        ENC_BUTTON_SIZE,
+        ENC_BUTTON_POS,
+        text_font,
+        BUTTON_TEXT_SIZE,
+        "Encrypt"
+    );
+    
     title_widget = std::make_unique<sf::Text>
     (
         text_font,
@@ -80,19 +92,10 @@ EncryptMenu::EncryptMenu()
         TEXT_SIZE
     );
     
-    encrypt_button = std::make_unique<Button>
-    (
-        ENC_BUTTON_SIZE,
-        ENC_BUTTON_POS,
-        text_font,
-        BUTTON_TEXT_SIZE,
-        "Encrypt"
-    );
-    
     status_text = std::make_unique<sf::Text>
     (
         text_font,
-        status_message,
+        "",
         STATUS_TEXT_SIZE
     );
     
@@ -101,19 +104,19 @@ EncryptMenu::EncryptMenu()
 
 void EncryptMenu::render(sf::RenderWindow& main_window) 
 {
-    back_button->render(main_window);
+    main_window.draw(*title_widget);
     
+    main_window.draw(*enc_message_widget);
     encrypt_text_box->render(main_window);
+    main_window.draw(*key_message_widget);
     key_text_box->render(main_window);
     
+    back_button->render(main_window);
     browse_button_enc->render(main_window);
     browse_button_dec->render(main_window);
     generate_button->render(main_window);
     encrypt_button->render(main_window);
     
-    main_window.draw(*title_widget);
-    main_window.draw(*enc_message_widget);
-    main_window.draw(*key_message_widget);
     main_window.draw(*status_text);
 }
 
@@ -163,29 +166,6 @@ void EncryptMenu::handle_text_entered(char32_t character)
         key_text_box->single_character_enter(character);
 }
 
-std::string open_file_dialog(const char* available_files)
-{
-    char filename[MAX_PATH] = {0};
-
-    OPENFILENAMEA ofn;
-    ZeroMemory(&ofn, sizeof(ofn));
-
-    ofn.lStructSize = sizeof(ofn);
-    ofn.hwndOwner = nullptr;
-    ofn.lpstrFile = filename;
-    ofn.nMaxFile = MAX_PATH;
-
-    ofn.lpstrFilter = available_files;
-    ofn.nFilterIndex = 1;
-
-    ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
-
-    if (GetOpenFileNameA(&ofn))
-        return std::string(filename);
-
-    return "";
-}
-
 void EncryptMenu::set_text_positions()
 {
     auto title_bounds = title_widget->getLocalBounds();
@@ -220,7 +200,6 @@ void EncryptMenu::encrypt()
         key_text_box->get_text().toAnsiString();
 
     auto input_data = read_binary_file(input_path);
-
     auto key_data = read_binary_file(key_path);
 
     auto encrypted_data = xor_data(input_data, key_data);
@@ -282,11 +261,7 @@ void EncryptMenu::write_binary_file(const std::string& path,
         return;
     }
 
-    file.write
-    (
-        reinterpret_cast<const char*>(data.data()),
-        data.size()
-    );
+    file.write(reinterpret_cast<const char*>(data.data()), data.size());
 }
 
 bool EncryptMenu::validate_input_file() const
@@ -351,11 +326,7 @@ void EncryptMenu::generate_key_file()
     std::string key_path =
         make_key_filename(input_path);
 
-    write_binary_file
-    (
-        key_path,
-        key_data
-    );
+    write_binary_file(key_path, key_data);
 
     key_text_box->set_text(key_path);
 
@@ -386,8 +357,7 @@ std::string make_encrypted_filename(const std::string& input_path)
 
 void EncryptMenu::set_status_message(const std::string& message)
 {
-    status_message = message;
-    status_text->setString(status_message);
+    status_text->setString(message);
 }
 
 void EncryptMenu::set_success(const std::string& message)

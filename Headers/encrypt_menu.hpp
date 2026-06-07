@@ -2,16 +2,13 @@
 
 #include <SFML/Graphics.hpp>
 
-#include <windows.h>
-#include <commdlg.h>
-#include <fstream>
-#include <random>
 #include <memory>
 #include <vector>
 #include <cstdint>
 
 #include "button.hpp"
 #include "text_box.hpp"
+#include "file_dialog.hpp"
 
 class EncryptMenu
 {
@@ -60,16 +57,9 @@ class EncryptMenu
         const sf::Vector2f ENC_BUTTON_SIZE = {300.f, 90.f};
         
         std::unique_ptr<sf::Text> status_text;
-        std::string status_message = "";
-
         static constexpr unsigned int STATUS_TEXT_SIZE = 35;
         const sf::Vector2f STATUS_TEXT_POS = {50.f, 800.f};
-    public:
-        EncryptMenu();
-        void render(sf::RenderWindow& main_window);
-        bool update(sf::RenderWindow& main_window, float frame_time);
         
-        void handle_text_entered(char32_t character);
         void set_text_positions();
         
         void encrypt();
@@ -89,12 +79,13 @@ class EncryptMenu
         void set_status_message(const std::string& message);
         void set_success(const std::string& message);
         void set_error(const std::string& message);
+    public:
+        EncryptMenu();
+        
+        void render(sf::RenderWindow& main_window);
+        bool update(sf::RenderWindow& main_window, float frame_time);
+        void handle_text_entered(char32_t character);
 };
-
-std::string open_file_dialog(const char* available_files);
-
-std::vector<std::uint8_t> xor_data(const std::vector<std::uint8_t>& file,
-                                   const std::vector<std::uint8_t>& key);
 
 std::vector<std::uint8_t> generate_key(std::size_t size);
 
